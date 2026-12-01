@@ -23,8 +23,10 @@ why:
   `-p 8000:8000` opens the port on all interfaces, and Docker's own firewall rules bypass host
   firewalls such as UFW (OWASP Rule 5a). Under Docker Swarm a published service port cannot be
   bound to one host IP, so the loopback form does not apply there: leave a service that only
-  other services reach unpublished on an overlay network, and filter a published one in the
-  `DOCKER-USER` chain (OWASP Rule 5a).
+  other services reach unpublished on an overlay network, and filter a published one in the host
+  firewall: NATed traffic in the `DOCKER-USER` chain (ip6tables for IPv6), and, for a `mode=host`
+  port on a network without IPv6, the IPv6 the userland proxy serves in the `INPUT` chain (OWASP
+  Rule 5a).
 
 how_to_check:
   manual
