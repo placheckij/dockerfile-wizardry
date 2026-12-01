@@ -10,7 +10,7 @@ strength: SHOULD
 spells:
 - 11
 
-last_verified: 2026-11-02
+last_verified: 2026-12-01
 
 statement:
   Add `EXPOSE <port>` for the port the application uses. When running the container, publish the
@@ -21,7 +21,10 @@ why:
   `EXPOSE` does not publish anything; the Dockerfile reference calls it documentation between
   whoever builds the image and whoever runs it about which ports are meant to be published. A bare
   `-p 8000:8000` opens the port on all interfaces, and Docker's own firewall rules bypass host
-  firewalls such as UFW (OWASP Rule 5a).
+  firewalls such as UFW (OWASP Rule 5a). Under Docker Swarm a published service port cannot be
+  bound to one host IP, so the loopback form does not apply there: leave a service that only
+  other services reach unpublished on an overlay network, and filter a published one in the
+  `DOCKER-USER` chain (OWASP Rule 5a).
 
 how_to_check:
   manual

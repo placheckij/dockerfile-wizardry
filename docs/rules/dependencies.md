@@ -11,7 +11,7 @@ strength: TRADE-OFF
 spells:
 - 3
 
-last_verified: 2026-11-03
+last_verified: 2026-12-01
 
 statement:
   Install only what the running container needs, run the package index update and the install in
@@ -92,7 +92,7 @@ sources:
 
 strength: SHOULD
 
-last_verified: 2026-11-02
+last_verified: 2026-12-01
 
 statement:
   When a build downloads a file or source archive directly (with `ADD`, `curl` or `wget`), fetch
