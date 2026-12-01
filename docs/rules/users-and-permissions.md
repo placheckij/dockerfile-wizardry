@@ -10,7 +10,7 @@ strength: MUST
 spells:
 - 4
 
-last_verified: 2026-11-04
+last_verified: 2026-12-01
 
 statement:
   Create a dedicated user and group with explicit numeric IDs and switch to it by number,
@@ -57,7 +57,7 @@ strength: SHOULD
 spells:
 - 9
 
-last_verified: 2026-11-02
+last_verified: 2026-12-01
 
 statement:
   Make application code and dependencies owned by `root`, readable (and executable where needed)

@@ -9,15 +9,17 @@
     ]
   },
   "owasp_docker_cheat_sheet": {
-    "reviewed_commit": "66226906bbe7f4086ad8450435c2a72b5b8fbb8d",
-    "reviewed_on": "2026-10-30",
+    "reviewed_commit": "ac9fd32a0a54f4c8e485ce1784e73032694897a3",
+    "reviewed_on": "2026-12-01",
+    "changed_on": "2026-12-01",
     "rule_sources": [
       "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
     ]
   },
   "dockerfile_frontend": {
-    "reviewed_version": "1.28.0",
-    "reviewed_on": "2026-11-04",
+    "reviewed_version": "1.29.0",
+    "reviewed_on": "2026-12-01",
+    "changed_on": "2026-12-01",
     "rule_sources": [
       "https://github.com/moby/buildkit/releases/tag/dockerfile",
       "https://docs.docker.com/reference/dockerfile/#syntax"

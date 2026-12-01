@@ -142,7 +142,7 @@ sources:
 
 strength: SHOULD
 
-last_verified: 2026-11-02
+last_verified: 2026-12-01
 
 statement:
   Keep Docker Engine and BuildKit up to date, and use BuildKit frontends only from publishers you

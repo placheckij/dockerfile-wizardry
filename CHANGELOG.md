@@ -14,6 +14,11 @@ Each pull request that changes `skills/` or `.claude-plugin/` adds a line under 
 
 ## [Unreleased]
 
+### Changed
+
+- DW-HEALTH-01 notes that under Docker Swarm a published port cannot be bound to loopback: leave internal services unpublished on an overlay network, and filter published ones in the host firewall: NATed traffic in the `DOCKER-USER` chain (ip6tables for IPv6), and IPv6 that the userland proxy serves for a `mode=host` port on a network without IPv6 in the `INPUT` chain (OWASP Rule 5a).
+- Re-verified DW-BUILD-03, DW-DEPS-01, DW-HEALTH-01, DW-USER-01 and DW-USER-02 against the current OWASP Docker Security Cheat Sheet, and DW-DEPS-03 and DW-SUPPLY-06 against Dockerfile frontend 1.29.0; their meaning is unchanged.
+
 ## [0.3.0] - 2026-11-22
 
 ### Changed

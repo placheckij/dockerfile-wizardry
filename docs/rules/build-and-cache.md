@@ -62,7 +62,7 @@ strength: MUST
 spells:
 - 8
 
-last_verified: 2026-11-02
+last_verified: 2026-12-01
 
 statement:
   `COPY` only the specific paths the image needs rather than the whole context, use `COPY` rather

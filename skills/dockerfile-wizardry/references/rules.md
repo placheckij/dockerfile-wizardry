@@ -128,7 +128,7 @@ Sources:
 
 ## DW-BUILD-03: Copy only what the image needs
 
-Strength: MUST. Last verified: 2026-11-02.
+Strength: MUST. Last verified: 2026-12-01.
 
 `COPY` only the specific paths the image needs rather than the whole context, use `COPY` rather
 than `ADD` for local files, and keep tests, docs, `.git` and anything secret out of the image,
@@ -329,7 +329,7 @@ Sources:
 
 ## DW-DEPS-01: Install only the packages you need, in one layer
 
-Strength: TRADE-OFF. Last verified: 2026-11-03.
+Strength: TRADE-OFF. Last verified: 2026-12-01.
 
 Install only what the running container needs, run the package index update and the install in
 the same `RUN`, and remove package caches in that same layer, unless you keep them in a cache
@@ -397,7 +397,7 @@ Sources:
 
 ## DW-DEPS-03: Verify what you download during the build
 
-Strength: SHOULD. Last verified: 2026-11-02.
+Strength: SHOULD. Last verified: 2026-12-01.
 
 When a build downloads a file or source archive directly (with `ADD`, `curl` or `wget`), fetch
 it over HTTPS and check it against an embedded checksum, and against a signature with the
@@ -423,7 +423,7 @@ Sources:
 
 ## DW-HEALTH-01: Declare the port the application listens on
 
-Strength: SHOULD. Last verified: 2026-11-02.
+Strength: SHOULD. Last verified: 2026-12-01.
 
 Add `EXPOSE <port>` for the port the application uses. When running the container, publish the
 port on loopback (`-p 127.0.0.1:8000:8000`) unless it is meant to be reachable from other
@@ -432,7 +432,12 @@ hosts.
 Why: `EXPOSE` does not publish anything; the Dockerfile reference calls it documentation between
 whoever builds the image and whoever runs it about which ports are meant to be published. A bare
 `-p 8000:8000` opens the port on all interfaces, and Docker's own firewall rules bypass host
-firewalls such as UFW (OWASP Rule 5a).
+firewalls such as UFW (OWASP Rule 5a). Under Docker Swarm a published service port cannot be
+bound to one host IP, so the loopback form does not apply there: leave a service that only
+other services reach unpublished on an overlay network, and filter a published one in the host
+firewall: NATed traffic in the `DOCKER-USER` chain (ip6tables for IPv6), and, for a `mode=host`
+port on a network without IPv6, the IPv6 the userland proxy serves in the `INPUT` chain (OWASP
+Rule 5a).
 
 How to check: manual
 
@@ -663,7 +668,7 @@ Sources:
 
 ## DW-SUPPLY-06: Keep Docker Engine and BuildKit patched, and use only trusted frontends
 
-Strength: SHOULD. Last verified: 2026-11-02.
+Strength: SHOULD. Last verified: 2026-12-01.
 
 Keep Docker Engine and BuildKit up to date, and use BuildKit frontends only from publishers you
 trust, including any image named in a `# syntax=` line.
@@ -688,7 +693,7 @@ Sources:
 
 ## DW-USER-01: Run as a non-root user
 
-Strength: MUST. Last verified: 2026-11-04.
+Strength: MUST. Last verified: 2026-12-01.
 
 Create a dedicated user and group with explicit numeric IDs and switch to it by number,
 `USER <uid>:<gid>`, before the final `CMD`/`ENTRYPOINT`. Never leave the container running
@@ -727,7 +732,7 @@ Sources:
 
 ## DW-USER-02: The runtime user must not own or be able to change what it runs
 
-Strength: SHOULD. Last verified: 2026-11-02.
+Strength: SHOULD. Last verified: 2026-12-01.
 
 Make application code and dependencies owned by `root`, readable (and executable where needed)
 by the runtime user through a group, and not writable by anyone at runtime. Do the same for
